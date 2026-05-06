@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-provider-dqlens"
+version = "0.1.0"
+description = "Apache Airflow provider for DQLens data quality checks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Vahid", email = "vahid@dqlens.dev"},
+]
+keywords = ["airflow", "data-quality", "dqlens", "testing", "profiling"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Apache Airflow",
+    "Framework :: Apache Airflow :: Provider",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+]
+dependencies = [
+    "apache-airflow>=2.0",
+    "dqlens>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.entry-points."apache_airflow_provider"]
+provider_info = "dqlens_airflow:get_provider_info"
+
+[project.urls]
+Homepage = "https://github.com/vahid110/dqlens"
+Repository = "https://github.com/vahid110/dqlens"
+
+[tool.setuptools.packages.find]
+include = ["dqlens_airflow*"]
